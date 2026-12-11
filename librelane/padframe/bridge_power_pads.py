@@ -28,8 +28,9 @@ import odb
 import re
 
 WRAPPER_INST = "user_project"
-# Must match WRAP_MARGIN_UM in scripts/extract_openframe_pads.py
+# Must match WRAP_MARGIN_UM / WRAP_MARGIN_E_UM in scripts/extract_openframe_pads.py
 WRAP_MARGIN_UM = 210.685
+WRAP_MARGIN_E_UM = 322.685
 # How far the stripe runs past the wrapper edge. Zero: the stripe stops at the
 # user-area boundary. The wrapper's edge power PORT extends 2um outside the
 # boundary (and 0.3um in), so the stripe still overlaps it by 2um outside, and
@@ -104,6 +105,7 @@ def bridge_power_pads(reader):
     met3 = tech.findLayer("met3")
     dbu = block.getDbUnitsPerMicron()
     wrap_edge = int(round(WRAP_MARGIN_UM * dbu))
+    wrap_edge_e = int(round(WRAP_MARGIN_E_UM * dbu))
     wrap_overlap = int(round(WRAP_OVERLAP_UM * dbu))
     die = block.getDieArea()
     dxl, dyl, dxh, dyh = die.xMin(), die.yMin(), die.xMax(), die.yMax()
@@ -158,7 +160,7 @@ def bridge_power_pads(reader):
             x0, x1 = r.xMin(), wrap_edge + wrap_overlap
             y0, y1 = r.yMin(), r.yMax()
         elif side == "E":
-            x0, x1 = dxh - wrap_edge - wrap_overlap, r.xMax()
+            x0, x1 = dxh - wrap_edge_e - wrap_overlap, r.xMax()
             y0, y1 = r.yMin(), r.yMax()
         elif side == "S":
             x0, x1 = r.xMin(), r.xMax()

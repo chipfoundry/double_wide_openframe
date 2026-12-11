@@ -33,14 +33,21 @@ UNIT_UM = 0.005            # calibrated: 717600 magic units == 3588 um
 OF_W_UM = 3588.0           # openframe die width
 OF_H_UM = 5188.0           # openframe die height
 HALF_UM = OF_W_UM          # x-offset applied to the second top/bottom copy
-DW_W_UM = 2 * OF_W_UM      # 7176 double-wide width
-DW_H_UM = OF_H_UM          # 5188 unchanged height
+# Extra east-side width so the sealed die (7288 + 2*6 = 7300 um) matches two
+# standard 3600 um sealed dies + 100 um street inside the 7400 um two-slot
+# reticle pitch. Absorbed on the east edge so the wrapper stays at (210.685,
+# 210.685) with an unchanged pin template for this shuttle.
+DW_EXTRA_E_UM = 112.0
+DW_W_UM = 2 * OF_W_UM + DW_EXTRA_E_UM  # 7288 double-wide width (7300 w/ 6um seal)
+DW_H_UM = OF_H_UM                      # 5188 unchanged height
 
 # Openframe user wrapper is 3166.63 x 4766.63 inside the 3588 x 5188 die
-# (a 210.685 um margin on every edge). Preserve that margin for the double-wide.
-WRAP_MARGIN_UM = (OF_W_UM - 3166.63) / 2.0   # 210.685
-WRAP_W_UM = DW_W_UM - 2 * WRAP_MARGIN_UM     # 6754.63
-WRAP_H_UM = DW_H_UM - 2 * WRAP_MARGIN_UM     # 4766.63
+# (a 210.685 um margin on every edge). Preserve the 210.685 um margin on W/S/N
+# and keep the wrapper 6754.63 x 4766.63; the extra 112 um sits on the east edge.
+WRAP_MARGIN_UM = (OF_W_UM - 3166.63) / 2.0      # 210.685 (W, S, N)
+WRAP_MARGIN_E_UM = WRAP_MARGIN_UM + DW_EXTRA_E_UM  # 322.685 (E)
+WRAP_W_UM = DW_W_UM - WRAP_MARGIN_UM - WRAP_MARGIN_E_UM  # 6754.63 (unchanged)
+WRAP_H_UM = DW_H_UM - 2 * WRAP_MARGIN_UM                 # 4766.63 (unchanged)
 
 # POR / reset support (openframe-style), baked into every padframe reharden.
 # simple_por: dw_openframe GDS + LEF abstract with pin-access collar (SIZE 63.72).
@@ -114,7 +121,9 @@ OF_UID_PROG_X_UM = 3215.770
 OF_UID_PROG_Y_UM = 46.230
 UID_PROG_W_UM = 35.545
 UID_PROG_H_UM = 35.385
-UID_PROG_X_UM = DW_W_UM - (OF_W_UM - OF_UID_PROG_X_UM)  # 6803.770
+# Keep user_id_value anchored to the wrapper's south-east corner (not DW_W_UM)
+# so mask_rev[0..31] wrapper pins stay at the exact same coordinates.
+UID_PROG_X_UM = 2 * OF_W_UM - (OF_W_UM - OF_UID_PROG_X_UM)  # 6803.770
 UID_PROG_Y_UM = OF_UID_PROG_Y_UM
 # Openframe mask_rev bus: mask_rev[0]'s left edge is 20.325 um right of the
 # block origin, then 32 met2 pins at 1.12 um pitch, 0.26 um wide. The bus
@@ -141,7 +150,7 @@ if UID_ROUTE_WINDOW_S_UM[1] >= DW_W_UM - ROUTE_OBS_DEPTH_UM:
 # window stops below the GPIO 0 pad.
 OWIRE_W_UM = 155.0
 OWIRE_H_UM = 240.0
-OWIRE_X_UM = 6999.500
+OWIRE_X_UM = 6999.500 + DW_EXTRA_E_UM
 OWIRE_Y_UM = 243.500
 OWIRE_ROUTE_WINDOW_E_UM = (230.0, 495.0)
 if not OWIRE_Y_UM > OWIRE_ROUTE_WINDOW_E_UM[0]:
@@ -462,10 +471,10 @@ def build_inventory(uses):
             o.cb = dict(llx=cb["llx"], lly=cb["lly"], orient=cb["orient"])
 
     # East ring is kept as openframe but shifted to the double-wide east edge;
-    # its constant_blocks move with it (+HALF in x, the perpendicular axis).
+    # its constant_blocks move with it (+HALF + DW_EXTRA_E_UM in x).
     for o in sig_by_side["E"]:
         if o.cb:
-            o.cb["llx"] += HALF_UM
+            o.cb["llx"] += HALF_UM + DW_EXTRA_E_UM
 
     # Reference for synthesizing the mid-seam const blocks (N/S have no openframe
     # counterpart): fixed perpendicular coord + along-edge delta from pad center.
