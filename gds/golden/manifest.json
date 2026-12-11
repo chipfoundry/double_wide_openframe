@@ -1,0 +1,18 @@
+{
+  "golden_manifest_id": "ada03899570a",
+  "id_rule": "first 12 hex chars of the SHA256 of the gunzipped golden chip GDS",
+  "golden_chip": {
+    "file": "gds/double_wide_chip_io.gds.gz",
+    "top_cell": "double_wide_chip_io",
+    "sha256_gunzipped": "",
+    "source": "LibreLane 3.1.0.dev2 RUN_2026-12-11_18-09-51, sky130 pin 74c0e6b (PR chipfoundry/double_wide_openframe#13)"
+  },
+  "harness_fill": {
+    "file": "gds/double_wide_openframe_harness_fill.gds.gz",
+    "cell": "fill",
+    "filler_version": "0.3.4",
+    "sha256_gunzipped": "",
+    "built_against": "ada03899570a"
+  },
+  "seal_ring": "gds/double_wide_advSeal_6um_gen.gds"
+}
