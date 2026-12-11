@@ -4,21 +4,21 @@ report_checks -unconstrained
 ===========================================================================
 ======================= min_ff_n40C_1v95 Corner ===================================
 
-Startpoint: gpio_pad[40] (input port)
-Endpoint: user_project/gpio_in_h[22] (internal pin)
+Startpoint: gpio_pad[5] (input port)
+Endpoint: user_project/gpio_in_h[57] (internal pin)
 Path Group: unconstrained
 Path Type: max
 
 Fanout         Cap        Slew       Delay        Time   Description
 ---------------------------------------------------------------------------------------------
                                   0.000000    0.000000 ^ input external delay
-     1    1.047768    0.000000    0.000000    0.000000 ^ gpio_pad[40] (inout)
-                                                         gpio_pad[40] (net)
-                      0.000000    0.000000    0.000000 ^ gpio_w[5].u/PAD (sky130_ef_io__gpiov2_pad)
-     1    0.001206    0.073818    1.300625    1.300625 ^ gpio_w[5].u/IN_H (sky130_ef_io__gpiov2_pad)
-                                                         gpio_in_h[40] (net)
-                      0.073818    0.000000    1.300625 ^ user_project/gpio_in_h[22] (double_wide_openframe_project_wrapper)
-                                              1.300625   data arrival time
+     1    1.047768    0.000000    0.000000    0.000000 ^ gpio_pad[5] (inout)
+                                                         gpio_pad[5] (net)
+                      0.000000    0.000000    0.000000 ^ gpio_e[5].u/PAD (sky130_ef_io__gpiov2_pad)
+     1    0.010907    0.077126    1.304520    1.304520 ^ gpio_e[5].u/IN_H (sky130_ef_io__gpiov2_pad)
+                                                         gpio_in_h[5] (net)
+                      0.077126    0.000000    1.304520 ^ user_project/gpio_in_h[57] (double_wide_openframe_project_wrapper)
+                                              1.304520   data arrival time
 ---------------------------------------------------------------------------------------------
 (Path is unconstrained)
 

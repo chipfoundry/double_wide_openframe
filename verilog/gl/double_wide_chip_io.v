@@ -222,6 +222,7 @@ module double_wide_chip_io (resetb_pad,
  wire \gpio_analog_en[7] ;
  wire \gpio_analog_en[8] ;
  wire \gpio_analog_en[9] ;
+ wire gpio_analog_en_owire;
  wire \gpio_analog_pol[0] ;
  wire \gpio_analog_pol[10] ;
  wire \gpio_analog_pol[11] ;
@@ -285,6 +286,7 @@ module double_wide_chip_io (resetb_pad,
  wire \gpio_analog_pol[7] ;
  wire \gpio_analog_pol[8] ;
  wire \gpio_analog_pol[9] ;
+ wire gpio_analog_pol_owire;
  wire \gpio_analog_sel[0] ;
  wire \gpio_analog_sel[10] ;
  wire \gpio_analog_sel[11] ;
@@ -348,6 +350,7 @@ module double_wide_chip_io (resetb_pad,
  wire \gpio_analog_sel[7] ;
  wire \gpio_analog_sel[8] ;
  wire \gpio_analog_sel[9] ;
+ wire gpio_analog_sel_owire;
  wire \gpio_dm0[0] ;
  wire \gpio_dm0[10] ;
  wire \gpio_dm0[11] ;
@@ -411,6 +414,7 @@ module double_wide_chip_io (resetb_pad,
  wire \gpio_dm0[7] ;
  wire \gpio_dm0[8] ;
  wire \gpio_dm0[9] ;
+ wire gpio_dm0_owire;
  wire \gpio_dm1[0] ;
  wire \gpio_dm1[10] ;
  wire \gpio_dm1[11] ;
@@ -474,6 +478,7 @@ module double_wide_chip_io (resetb_pad,
  wire \gpio_dm1[7] ;
  wire \gpio_dm1[8] ;
  wire \gpio_dm1[9] ;
+ wire gpio_dm1_owire;
  wire \gpio_dm2[0] ;
  wire \gpio_dm2[10] ;
  wire \gpio_dm2[11] ;
@@ -537,6 +542,7 @@ module double_wide_chip_io (resetb_pad,
  wire \gpio_dm2[7] ;
  wire \gpio_dm2[8] ;
  wire \gpio_dm2[9] ;
+ wire gpio_dm2_owire;
  wire \gpio_e[0].tie_hi ;
  wire \gpio_e[0].tie_lo ;
  wire \gpio_e[10].tie_hi ;
@@ -630,6 +636,7 @@ module double_wide_chip_io (resetb_pad,
  wire \gpio_holdover[7] ;
  wire \gpio_holdover[8] ;
  wire \gpio_holdover[9] ;
+ wire gpio_holdover_owire;
  wire \gpio_ib_mode_sel[0] ;
  wire \gpio_ib_mode_sel[10] ;
  wire \gpio_ib_mode_sel[11] ;
@@ -693,6 +700,7 @@ module double_wide_chip_io (resetb_pad,
  wire \gpio_ib_mode_sel[7] ;
  wire \gpio_ib_mode_sel[8] ;
  wire \gpio_ib_mode_sel[9] ;
+ wire gpio_ib_mode_sel_owire;
  wire \gpio_in[0] ;
  wire \gpio_in[10] ;
  wire \gpio_in[11] ;
@@ -882,6 +890,7 @@ module double_wide_chip_io (resetb_pad,
  wire \gpio_inp_dis[7] ;
  wire \gpio_inp_dis[8] ;
  wire \gpio_inp_dis[9] ;
+ wire gpio_inp_dis_owire;
  wire \gpio_loopback_one[0] ;
  wire \gpio_loopback_one[10] ;
  wire \gpio_loopback_one[11] ;
@@ -1111,6 +1120,7 @@ module double_wide_chip_io (resetb_pad,
  wire \gpio_oeb[7] ;
  wire \gpio_oeb[8] ;
  wire \gpio_oeb[9] ;
+ wire gpio_oeb_owire;
  wire \gpio_out[0] ;
  wire \gpio_out[10] ;
  wire \gpio_out[11] ;
@@ -1174,6 +1184,7 @@ module double_wide_chip_io (resetb_pad,
  wire \gpio_out[7] ;
  wire \gpio_out[8] ;
  wire \gpio_out[9] ;
+ wire gpio_out_owire;
  wire \gpio_s[0].tie_hi ;
  wire \gpio_s[0].tie_lo ;
  wire \gpio_s[10].tie_hi ;
@@ -1265,6 +1276,7 @@ module double_wide_chip_io (resetb_pad,
  wire \gpio_slow_sel[7] ;
  wire \gpio_slow_sel[8] ;
  wire \gpio_slow_sel[9] ;
+ wire gpio_slow_sel_owire;
  wire \gpio_vtrip_sel[0] ;
  wire \gpio_vtrip_sel[10] ;
  wire \gpio_vtrip_sel[11] ;
@@ -1328,6 +1340,7 @@ module double_wide_chip_io (resetb_pad,
  wire \gpio_vtrip_sel[7] ;
  wire \gpio_vtrip_sel[8] ;
  wire \gpio_vtrip_sel[9] ;
+ wire gpio_vtrip_sel_owire;
  wire \gpio_w[0].tie_hi ;
  wire \gpio_w[0].tie_lo ;
  wire \gpio_w[10].tie_hi ;
@@ -1397,14 +1410,14 @@ module double_wide_chip_io (resetb_pad,
  wire xres_loopback_zero;
  wire xres_vss_loop;
  wire xresloop;
+ wire vccd;
+ wire vssd;
  wire vdda1;
  wire vddio;
  wire vddio_q;
- wire vccd;
  wire vccd1;
  wire vssa1;
  wire vssio;
- wire vssd;
  wire vssio_q;
  wire vssd1;
  wire vdda2;
@@ -1414,6 +1427,68 @@ module double_wide_chip_io (resetb_pad,
  wire vdda;
  wire vssa;
 
+ CF_owire_id CF_owire_id (.gpio_out_user(\gpio_out[0] ),
+    .gpio_out_pin(gpio_out_owire),
+    .gpio_oeb_user(\gpio_oeb[0] ),
+    .gpio_oeb_pin(gpio_oeb_owire),
+    .gpio_inp_dis_user(\gpio_inp_dis[0] ),
+    .gpio_inp_dis_pin(gpio_inp_dis_owire),
+    .gpio_ib_mode_sel_user(\gpio_ib_mode_sel[0] ),
+    .gpio_ib_mode_sel_pin(gpio_ib_mode_sel_owire),
+    .gpio_vtrip_sel_user(\gpio_vtrip_sel[0] ),
+    .gpio_vtrip_sel_pin(gpio_vtrip_sel_owire),
+    .gpio_slow_sel_user(\gpio_slow_sel[0] ),
+    .gpio_slow_sel_pin(gpio_slow_sel_owire),
+    .gpio_holdover_user(\gpio_holdover[0] ),
+    .gpio_holdover_pin(gpio_holdover_owire),
+    .gpio_analog_en_user(\gpio_analog_en[0] ),
+    .gpio_analog_en_pin(gpio_analog_en_owire),
+    .gpio_analog_sel_user(\gpio_analog_sel[0] ),
+    .gpio_analog_sel_pin(gpio_analog_sel_owire),
+    .gpio_analog_pol_user(\gpio_analog_pol[0] ),
+    .gpio_analog_pol_pin(gpio_analog_pol_owire),
+    .gpio_dm0_user(\gpio_dm0[0] ),
+    .gpio_dm0_pin(gpio_dm0_owire),
+    .gpio_dm1_user(\gpio_dm1[0] ),
+    .gpio_dm1_pin(gpio_dm1_owire),
+    .gpio_dm2_user(\gpio_dm2[0] ),
+    .gpio_dm2_pin(gpio_dm2_owire),
+    .chip_reset_n(resetb_l),
+    .gpio_in_pin(\gpio_in[0] ),
+    .VPWR(vccd),
+    .VGND(vssd),
+    .mask_rev({\mask_rev[31] ,
+    \mask_rev[30] ,
+    \mask_rev[29] ,
+    \mask_rev[28] ,
+    \mask_rev[27] ,
+    \mask_rev[26] ,
+    \mask_rev[25] ,
+    \mask_rev[24] ,
+    \mask_rev[23] ,
+    \mask_rev[22] ,
+    \mask_rev[21] ,
+    \mask_rev[20] ,
+    \mask_rev[19] ,
+    \mask_rev[18] ,
+    \mask_rev[17] ,
+    \mask_rev[16] ,
+    \mask_rev[15] ,
+    \mask_rev[14] ,
+    \mask_rev[13] ,
+    \mask_rev[12] ,
+    \mask_rev[11] ,
+    \mask_rev[10] ,
+    \mask_rev[9] ,
+    \mask_rev[8] ,
+    \mask_rev[7] ,
+    \mask_rev[6] ,
+    \mask_rev[5] ,
+    \mask_rev[4] ,
+    \mask_rev[3] ,
+    \mask_rev[2] ,
+    \mask_rev[1] ,
+    \mask_rev[0] }));
  sky130_ef_io__corner_pad IO_CORNER_NORTH_EAST_INST (.AMUXBUS_A(analog_a),
     .AMUXBUS_B(analog_b),
     .VSSA(vssa1),
@@ -6082,7 +6157,7 @@ module double_wide_chip_io (resetb_pad,
     .VSSIO(vssio),
     .VSSD(vssd),
     .VSSIO_Q(vssio_q));
- sky130_ef_io__com_bus_slice_10um IO_FILL_IO_NORTH_24_140 (.AMUXBUS_A(analog_a),
+ sky130_ef_io__com_bus_slice_20um IO_FILL_IO_NORTH_24_140 (.AMUXBUS_A(analog_a),
     .AMUXBUS_B(analog_b),
     .VSSA(vssa1),
     .VDDA(vdda1),
@@ -6094,7 +6169,7 @@ module double_wide_chip_io (resetb_pad,
     .VSSIO(vssio),
     .VSSD(vssd),
     .VSSIO_Q(vssio_q));
- sky130_ef_io__com_bus_slice_5um IO_FILL_IO_NORTH_24_150 (.AMUXBUS_A(analog_a),
+ sky130_ef_io__com_bus_slice_20um IO_FILL_IO_NORTH_24_160 (.AMUXBUS_A(analog_a),
     .AMUXBUS_B(analog_b),
     .VSSA(vssa1),
     .VDDA(vdda1),
@@ -6106,31 +6181,7 @@ module double_wide_chip_io (resetb_pad,
     .VSSIO(vssio),
     .VSSD(vssd),
     .VSSIO_Q(vssio_q));
- sky130_ef_io__com_bus_slice_1um IO_FILL_IO_NORTH_24_155 (.AMUXBUS_A(analog_a),
-    .AMUXBUS_B(analog_b),
-    .VSSA(vssa1),
-    .VDDA(vdda1),
-    .VSWITCH(vddio),
-    .VDDIO_Q(vddio_q),
-    .VCCHIB(vccd),
-    .VDDIO(vddio),
-    .VCCD(vccd),
-    .VSSIO(vssio),
-    .VSSD(vssd),
-    .VSSIO_Q(vssio_q));
- sky130_ef_io__com_bus_slice_1um IO_FILL_IO_NORTH_24_156 (.AMUXBUS_A(analog_a),
-    .AMUXBUS_B(analog_b),
-    .VSSA(vssa1),
-    .VDDA(vdda1),
-    .VSWITCH(vddio),
-    .VDDIO_Q(vddio_q),
-    .VCCHIB(vccd),
-    .VDDIO(vddio),
-    .VCCD(vccd),
-    .VSSIO(vssio),
-    .VSSD(vssd),
-    .VSSIO_Q(vssio_q));
- sky130_ef_io__com_bus_slice_1um IO_FILL_IO_NORTH_24_157 (.AMUXBUS_A(analog_a),
+ sky130_ef_io__com_bus_slice_20um IO_FILL_IO_NORTH_24_180 (.AMUXBUS_A(analog_a),
     .AMUXBUS_B(analog_b),
     .VSSA(vssa1),
     .VDDA(vdda1),
@@ -6143,6 +6194,54 @@ module double_wide_chip_io (resetb_pad,
     .VSSD(vssd),
     .VSSIO_Q(vssio_q));
  sky130_ef_io__com_bus_slice_20um IO_FILL_IO_NORTH_24_20 (.AMUXBUS_A(analog_a),
+    .AMUXBUS_B(analog_b),
+    .VSSA(vssa1),
+    .VDDA(vdda1),
+    .VSWITCH(vddio),
+    .VDDIO_Q(vddio_q),
+    .VCCHIB(vccd),
+    .VDDIO(vddio),
+    .VCCD(vccd),
+    .VSSIO(vssio),
+    .VSSD(vssd),
+    .VSSIO_Q(vssio_q));
+ sky130_ef_io__com_bus_slice_20um IO_FILL_IO_NORTH_24_200 (.AMUXBUS_A(analog_a),
+    .AMUXBUS_B(analog_b),
+    .VSSA(vssa1),
+    .VDDA(vdda1),
+    .VSWITCH(vddio),
+    .VDDIO_Q(vddio_q),
+    .VCCHIB(vccd),
+    .VDDIO(vddio),
+    .VCCD(vccd),
+    .VSSIO(vssio),
+    .VSSD(vssd),
+    .VSSIO_Q(vssio_q));
+ sky130_ef_io__com_bus_slice_20um IO_FILL_IO_NORTH_24_220 (.AMUXBUS_A(analog_a),
+    .AMUXBUS_B(analog_b),
+    .VSSA(vssa1),
+    .VDDA(vdda1),
+    .VSWITCH(vddio),
+    .VDDIO_Q(vddio_q),
+    .VCCHIB(vccd),
+    .VDDIO(vddio),
+    .VCCD(vccd),
+    .VSSIO(vssio),
+    .VSSD(vssd),
+    .VSSIO_Q(vssio_q));
+ sky130_ef_io__com_bus_slice_20um IO_FILL_IO_NORTH_24_240 (.AMUXBUS_A(analog_a),
+    .AMUXBUS_B(analog_b),
+    .VSSA(vssa1),
+    .VDDA(vdda1),
+    .VSWITCH(vddio),
+    .VDDIO_Q(vddio_q),
+    .VCCHIB(vccd),
+    .VDDIO(vddio),
+    .VCCD(vccd),
+    .VSSIO(vssio),
+    .VSSD(vssd),
+    .VSSIO_Q(vssio_q));
+ sky130_ef_io__com_bus_slice_10um IO_FILL_IO_NORTH_24_260 (.AMUXBUS_A(analog_a),
     .AMUXBUS_B(analog_b),
     .VSSA(vssa1),
     .VDDA(vdda1),
@@ -10114,7 +10213,7 @@ module double_wide_chip_io (resetb_pad,
     .VSSIO(vssio),
     .VSSD(vssd),
     .VSSIO_Q(vssio_q));
- sky130_ef_io__com_bus_slice_10um IO_FILL_IO_SOUTH_23_160 (.AMUXBUS_A(analog_a),
+ sky130_ef_io__com_bus_slice_20um IO_FILL_IO_SOUTH_23_160 (.AMUXBUS_A(analog_a),
     .AMUXBUS_B(analog_b),
     .VSSA(vssa),
     .VDDA(vdda),
@@ -10126,55 +10225,7 @@ module double_wide_chip_io (resetb_pad,
     .VSSIO(vssio),
     .VSSD(vssd),
     .VSSIO_Q(vssio_q));
- sky130_ef_io__com_bus_slice_5um IO_FILL_IO_SOUTH_23_170 (.AMUXBUS_A(analog_a),
-    .AMUXBUS_B(analog_b),
-    .VSSA(vssa),
-    .VDDA(vdda),
-    .VSWITCH(vddio),
-    .VDDIO_Q(vddio_q),
-    .VCCHIB(vccd),
-    .VDDIO(vddio),
-    .VCCD(vccd),
-    .VSSIO(vssio),
-    .VSSD(vssd),
-    .VSSIO_Q(vssio_q));
- sky130_ef_io__com_bus_slice_1um IO_FILL_IO_SOUTH_23_175 (.AMUXBUS_A(analog_a),
-    .AMUXBUS_B(analog_b),
-    .VSSA(vssa),
-    .VDDA(vdda),
-    .VSWITCH(vddio),
-    .VDDIO_Q(vddio_q),
-    .VCCHIB(vccd),
-    .VDDIO(vddio),
-    .VCCD(vccd),
-    .VSSIO(vssio),
-    .VSSD(vssd),
-    .VSSIO_Q(vssio_q));
- sky130_ef_io__com_bus_slice_1um IO_FILL_IO_SOUTH_23_176 (.AMUXBUS_A(analog_a),
-    .AMUXBUS_B(analog_b),
-    .VSSA(vssa),
-    .VDDA(vdda),
-    .VSWITCH(vddio),
-    .VDDIO_Q(vddio_q),
-    .VCCHIB(vccd),
-    .VDDIO(vddio),
-    .VCCD(vccd),
-    .VSSIO(vssio),
-    .VSSD(vssd),
-    .VSSIO_Q(vssio_q));
- sky130_ef_io__com_bus_slice_1um IO_FILL_IO_SOUTH_23_177 (.AMUXBUS_A(analog_a),
-    .AMUXBUS_B(analog_b),
-    .VSSA(vssa),
-    .VDDA(vdda),
-    .VSWITCH(vddio),
-    .VDDIO_Q(vddio_q),
-    .VCCHIB(vccd),
-    .VDDIO(vddio),
-    .VCCD(vccd),
-    .VSSIO(vssio),
-    .VSSD(vssd),
-    .VSSIO_Q(vssio_q));
- sky130_ef_io__com_bus_slice_1um IO_FILL_IO_SOUTH_23_178 (.AMUXBUS_A(analog_a),
+ sky130_ef_io__com_bus_slice_20um IO_FILL_IO_SOUTH_23_180 (.AMUXBUS_A(analog_a),
     .AMUXBUS_B(analog_b),
     .VSSA(vssa),
     .VDDA(vdda),
@@ -10187,6 +10238,78 @@ module double_wide_chip_io (resetb_pad,
     .VSSD(vssd),
     .VSSIO_Q(vssio_q));
  sky130_ef_io__com_bus_slice_20um IO_FILL_IO_SOUTH_23_20 (.AMUXBUS_A(analog_a),
+    .AMUXBUS_B(analog_b),
+    .VSSA(vssa),
+    .VDDA(vdda),
+    .VSWITCH(vddio),
+    .VDDIO_Q(vddio_q),
+    .VCCHIB(vccd),
+    .VDDIO(vddio),
+    .VCCD(vccd),
+    .VSSIO(vssio),
+    .VSSD(vssd),
+    .VSSIO_Q(vssio_q));
+ sky130_ef_io__com_bus_slice_20um IO_FILL_IO_SOUTH_23_200 (.AMUXBUS_A(analog_a),
+    .AMUXBUS_B(analog_b),
+    .VSSA(vssa),
+    .VDDA(vdda),
+    .VSWITCH(vddio),
+    .VDDIO_Q(vddio_q),
+    .VCCHIB(vccd),
+    .VDDIO(vddio),
+    .VCCD(vccd),
+    .VSSIO(vssio),
+    .VSSD(vssd),
+    .VSSIO_Q(vssio_q));
+ sky130_ef_io__com_bus_slice_20um IO_FILL_IO_SOUTH_23_220 (.AMUXBUS_A(analog_a),
+    .AMUXBUS_B(analog_b),
+    .VSSA(vssa),
+    .VDDA(vdda),
+    .VSWITCH(vddio),
+    .VDDIO_Q(vddio_q),
+    .VCCHIB(vccd),
+    .VDDIO(vddio),
+    .VCCD(vccd),
+    .VSSIO(vssio),
+    .VSSD(vssd),
+    .VSSIO_Q(vssio_q));
+ sky130_ef_io__com_bus_slice_20um IO_FILL_IO_SOUTH_23_240 (.AMUXBUS_A(analog_a),
+    .AMUXBUS_B(analog_b),
+    .VSSA(vssa),
+    .VDDA(vdda),
+    .VSWITCH(vddio),
+    .VDDIO_Q(vddio_q),
+    .VCCHIB(vccd),
+    .VDDIO(vddio),
+    .VCCD(vccd),
+    .VSSIO(vssio),
+    .VSSD(vssd),
+    .VSSIO_Q(vssio_q));
+ sky130_ef_io__com_bus_slice_20um IO_FILL_IO_SOUTH_23_260 (.AMUXBUS_A(analog_a),
+    .AMUXBUS_B(analog_b),
+    .VSSA(vssa),
+    .VDDA(vdda),
+    .VSWITCH(vddio),
+    .VDDIO_Q(vddio_q),
+    .VCCHIB(vccd),
+    .VDDIO(vddio),
+    .VCCD(vccd),
+    .VSSIO(vssio),
+    .VSSD(vssd),
+    .VSSIO_Q(vssio_q));
+ sky130_ef_io__com_bus_slice_10um IO_FILL_IO_SOUTH_23_280 (.AMUXBUS_A(analog_a),
+    .AMUXBUS_B(analog_b),
+    .VSSA(vssa),
+    .VDDA(vdda),
+    .VSWITCH(vddio),
+    .VDDIO_Q(vddio_q),
+    .VCCHIB(vccd),
+    .VDDIO(vddio),
+    .VCCD(vccd),
+    .VSSIO(vssio),
+    .VSSD(vssd),
+    .VSSIO_Q(vssio_q));
+ sky130_ef_io__com_bus_slice_1um IO_FILL_IO_SOUTH_23_290 (.AMUXBUS_A(analog_a),
     .AMUXBUS_B(analog_b),
     .VSSA(vssa),
     .VDDA(vdda),
@@ -14398,26 +14521,26 @@ module double_wide_chip_io (resetb_pad,
     .zero(\gpio_loopback_zero[0] ));
  sky130_ef_io__gpiov2_pad \gpio_e[0].u  (.AMUXBUS_A(analog_a),
     .AMUXBUS_B(analog_b),
-    .ANALOG_EN(\gpio_analog_en[0] ),
-    .ANALOG_POL(\gpio_analog_pol[0] ),
-    .ANALOG_SEL(\gpio_analog_sel[0] ),
+    .ANALOG_EN(gpio_analog_en_owire),
+    .ANALOG_POL(gpio_analog_pol_owire),
+    .ANALOG_SEL(gpio_analog_sel_owire),
     .ENABLE_H(porb_h),
     .ENABLE_INP_H(\gpio_e[0].tie_lo ),
     .ENABLE_VDDA_H(porb_h),
     .ENABLE_VDDIO(\gpio_loopback_one[0] ),
     .ENABLE_VSWITCH_H(\gpio_e[0].tie_lo ),
     .HLD_H_N(\gpio_e[0].tie_hi ),
-    .HLD_OVR(\gpio_holdover[0] ),
-    .IB_MODE_SEL(\gpio_ib_mode_sel[0] ),
+    .HLD_OVR(gpio_holdover_owire),
+    .IB_MODE_SEL(gpio_ib_mode_sel_owire),
     .IN(\gpio_in[0] ),
     .IN_H(\gpio_in_h[0] ),
-    .INP_DIS(\gpio_inp_dis[0] ),
-    .OE_N(\gpio_oeb[0] ),
-    .OUT(\gpio_out[0] ),
+    .INP_DIS(gpio_inp_dis_owire),
+    .OE_N(gpio_oeb_owire),
+    .OUT(gpio_out_owire),
     .PAD(gpio_pad[0]),
     .PAD_A_ESD_0_H(\analog_io[0] ),
     .PAD_A_NOESD_H(\analog_noesd_io[0] ),
-    .SLOW(\gpio_slow_sel[0] ),
+    .SLOW(gpio_slow_sel_owire),
     .TIE_HI_ESD(\gpio_e[0].tie_hi ),
     .TIE_LO_ESD(\gpio_e[0].tie_lo ),
     .VCCD(vccd),
@@ -14430,10 +14553,10 @@ module double_wide_chip_io (resetb_pad,
     .VSSIO(vssio),
     .VSSIO_Q(vssio_q),
     .VSWITCH(vddio),
-    .VTRIP_SEL(\gpio_vtrip_sel[0] ),
-    .DM({\gpio_dm2[0] ,
-    \gpio_dm1[0] ,
-    \gpio_dm0[0] }));
+    .VTRIP_SEL(gpio_vtrip_sel_owire),
+    .DM({gpio_dm2_owire,
+    gpio_dm1_owire,
+    gpio_dm0_owire}));
  constant_block \gpio_e[10].const_val  (.one(\gpio_loopback_one[10] ),
     .vccd(vccd),
     .vssd(vssd),
