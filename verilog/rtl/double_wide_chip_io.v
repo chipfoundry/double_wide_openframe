@@ -56,9 +56,9 @@ module double_wide_chip_io (
     wire [62:0] gpio_loopback_one;
     wire [62:0] gpio_loopback_zero;
     wire [31:0] mask_rev;
-    // GPIO 0 pad controls. CF_owire_id drives bit 0. The east generate
-    // loop indexes a concatenation, not a genvar ternary: Verilator 5
-    // cannot unroll the ternary.
+    // GPIO 0 pad controls. CF_owire_id drives bit 0 of each *_pad bus.
+    // The generate loops only index those buses: a genvar inside a
+    // ternary cannot be unrolled by Verilator 5.
     wire gpio_out_owire;
     wire gpio_oeb_owire;
     wire gpio_inp_dis_owire;
@@ -72,7 +72,6 @@ module double_wide_chip_io (
     wire gpio_dm0_owire;
     wire gpio_dm1_owire;
     wire gpio_dm2_owire;
-
     wire [62:0] gpio_out_pad = {gpio_out[62:1], gpio_out_owire};
     wire [62:0] gpio_oeb_pad = {gpio_oeb[62:1], gpio_oeb_owire};
     wire [62:0] gpio_inp_dis_pad = {gpio_inp_dis[62:1], gpio_inp_dis_owire};
@@ -86,7 +85,6 @@ module double_wide_chip_io (
     wire [62:0] gpio_dm0_pad = {gpio_dm0[62:1], gpio_dm0_owire};
     wire [62:0] gpio_dm1_pad = {gpio_dm1[62:1], gpio_dm1_owire};
     wire [62:0] gpio_dm2_pad = {gpio_dm2[62:1], gpio_dm2_owire};
-
 
 
     // ---- power-on-reset (simple_por; fixed MACROS placement) ----

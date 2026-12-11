@@ -277,7 +277,7 @@ FALLBACK_SDC: dir::chip.sdc
 
 # Floorplan: double-wide die (2 x 3588 um) x (5188 um), height unchanged.
 FP_SIZING: absolute
-DIE_AREA: [0, 0, 7176, 5188]
+DIE_AREA: [0, 0, 7288, 5188]
 CORE_AREA: [210.685, 210.685, "expr::$DIE_AREA[2] - 210.685", "expr::$DIE_AREA[3] - 210.685"]
 
 # Keep routing outside the pad ring. Pad cells (e.g. gpiov2) extend ~197.965 um
@@ -2311,49 +2311,49 @@ MACROS:
         location: [198.260, 873.905]
         orientation: W
       gpio_e[0].const_val:
-        location: [6963.615, 587.025]
+        location: [7075.615, 587.025]
         orientation: E
       gpio_e[1].const_val:
-        location: [6963.615, 812.025]
+        location: [7075.615, 812.025]
         orientation: E
       gpio_e[2].const_val:
-        location: [6963.615, 1037.025]
+        location: [7075.615, 1037.025]
         orientation: E
       gpio_e[3].const_val:
-        location: [6963.615, 1262.025]
+        location: [7075.615, 1262.025]
         orientation: E
       gpio_e[4].const_val:
-        location: [6963.615, 1487.025]
+        location: [7075.615, 1487.025]
         orientation: E
       gpio_e[5].const_val:
-        location: [6963.615, 1712.025]
+        location: [7075.615, 1712.025]
         orientation: E
       gpio_e[6].const_val:
-        location: [6963.615, 1937.025]
+        location: [7075.615, 1937.025]
         orientation: E
       gpio_e[7].const_val:
-        location: [6963.615, 2822.025]
+        location: [7075.615, 2822.025]
         orientation: E
       gpio_e[8].const_val:
-        location: [6963.615, 3047.025]
+        location: [7075.615, 3047.025]
         orientation: E
       gpio_e[9].const_val:
-        location: [6963.615, 3272.025]
+        location: [7075.615, 3272.025]
         orientation: E
       gpio_e[10].const_val:
-        location: [6963.615, 3497.025]
+        location: [7075.615, 3497.025]
         orientation: E
       gpio_e[11].const_val:
-        location: [6963.615, 3722.025]
+        location: [7075.615, 3722.025]
         orientation: E
       gpio_e[12].const_val:
-        location: [6963.615, 3947.025]
+        location: [7075.615, 3947.025]
         orientation: E
       gpio_e[13].const_val:
-        location: [6963.615, 4398.025]
+        location: [7075.615, 4398.025]
         orientation: E
       gpio_e[14].const_val:
-        location: [6963.615, 4842.025]
+        location: [7075.615, 4842.025]
         orientation: E
       gpio_n[0].const_val:
         location: [6680.175, 4976.760]
@@ -2531,7 +2531,7 @@ MACROS:
     - dir::../../ip/CF_owire_id/vh/CF_owire_id.vh
     instances:
       CF_owire_id:
-        location: [6999.500, 243.500]
+        location: [7111.500, 243.500]
         orientation: N
 
 GRT_ALLOW_CONGESTION: true
