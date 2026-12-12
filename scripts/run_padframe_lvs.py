@@ -20,6 +20,9 @@ def main() -> int:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--design", default="double_wide_chip_io")
     args = ap.parse_args()
+    args.design_dir = args.design_dir.resolve()
+    args.pdk_path = args.pdk_path.resolve()
+    args.out = args.out.resolve()
 
     config = args.design_dir / f"lvs/{args.design}/lvs_config.json"
     if not config.exists():

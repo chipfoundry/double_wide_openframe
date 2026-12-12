@@ -1,0 +1,66 @@
+* PDK SPICE LVS overrides loaded AFTER sky130_fd_io.spice and sky130_fd_sc_hvl.spice.
+*
+* 1. Re-define sky130_fd_io__res250only_small and its callers that appear after
+*    line 6307 of sky130_fd_io.spice (xres_wpu, top_xres4v2), since Netgen
+*    resolves .SUBCKT definitions in file order.
+.SUBCKT sky130_fd_io__res250only_small PAD ROUT
+XRI175 PAD ROUT sky130_fd_pr__res_generic_po W=2 L=10.07 m=1
+R0 ROUT ROUT sky130_fd_pr__res_generic_l1 W=0.27 L=0.005
+R1 PAD PAD sky130_fd_pr__res_generic_l1 W=0.27 L=0.005
+R2 ROUT ROUT sky130_fd_pr__res_generic_l1 W=0.23 L=0.005
+R3 PAD PAD sky130_fd_pr__res_generic_m1 W=2.01 L=0.01
+R4 ROUT ROUT sky130_fd_pr__res_generic_m1 W=2.01 L=0.01
+R5 PAD PAD sky130_fd_pr__res_generic_l1 W=0.23 L=0.005
+.ENDS sky130_fd_io__res250only_small
+.SUBCKT sky130_fd_io__xres_wpu PAD VDDIO VSSD
+*.PININFO PAD:B VDDIO:B VSSD:B
+Xesdr_q0 PAD net15 sky130_fd_io__res250only_small
+X5kres_q0 VDDIO net15 VSSD sky130_fd_io__com_res_weak
+.ENDS sky130_fd_io__xres_wpu
+.SUBCKT sky130_fd_io__top_xres4v2 AMUXBUS_A AMUXBUS_B DISABLE_PULLUP_H
++ EN_VDDIO_SIG_H ENABLE_H ENABLE_VDDIO FILT_IN_H INP_SEL_H PAD PAD_A_ESD_H
++ PULLUP_H TIE_HI_ESD TIE_LO_ESD TIE_WEAK_HI_H VCCD VCCHIB VDDA VDDIO VDDIO_Q VSSA
++ VSSD VSSIO VSSIO_Q VSWITCH XRES_H_N
+*.PININFO AMUXBUS_A:B AMUXBUS_B:B DISABLE_PULLUP_H:I EN_VDDIO_SIG_H:I
+*.PININFO ENABLE_H:I ENABLE_VDDIO:I FILT_IN_H:I INP_SEL_H:I PAD:B
+*.PININFO PAD_A_ESD_H:B PULLUP_H:B TIE_HI_ESD:O TIE_LO_ESD:O
+*.PININFO TIE_WEAK_HI_H:B VCCD:I VCCHIB:I VDDA:I VDDIO:I VDDIO_Q:I
+*.PININFO VSSA:I VSSD:I VSSIO:I VSSIO_Q:I VSWITCH:I XRES_H_N:O
+XI326 VSSIO TIE_LO_ESD sky130_fd_io__tk_tie_r_out_esd
+XI49 VDDIO TIE_HI_ESD sky130_fd_io__tk_tie_r_out_esd
+Xgpio_inbuf_q0 ENABLE_H ENABLE_VDDIO net79 net83 in_h VCCHIB VDDIO_Q VSSD
++ EN_VDDIO_SIG_H en_vddio_sig_h_n sky130_fd_io__xres4v2_in_buf
+Xxresesd_q0 in_h net86 PAD VDDIO VSSD VSSIO sky130_fd_io__xres_esd
+Xweakpullup_q0 TIE_WEAK_HI_H VDDIO VSSD sky130_fd_io__xres_wpu
+Xesd_res_q0 PAD PAD_A_ESD_H sky130_fd_io__res250only_small
+XI335 net97 PULLUP_H VSSD sky130_fd_io__com_xres_weak_pu
+XI363 INP_SEL_H inp_sel_h_n VSSD VDDIO_Q sky130_fd_io__hvsbt_inv_x2
+XI334 net103 net107 VSSD VDDIO sky130_fd_io__hvsbt_inv_x2
+XI333 DISABLE_PULLUP_H net103 VSSD VDDIO sky130_fd_io__hvsbt_inv_x2
+XI374 EN_VDDIO_SIG_H en_vddio_sig_h_n VSSD VDDIO_Q sky130_fd_io__hvsbt_inv_x2
+XI368 net124 out_rcfilt_h VDDIO_Q VSSD sky130_fd_io__xres_rcfilter_lpf
+XI367 out_rcfilt_h out_hysbuf_h VDDIO_Q VSSD sky130_fd_io__xres_inv_hys
+XI365 out_hysbuf_h out_h_n VSSD VDDIO_Q sky130_fd_io__hvsbt_inv_x1
+XI364<1> out_h_n XRES_H_N VSSD VDDIO_Q sky130_fd_io__hvsbt_inv_x4
+XI364<0> out_h_n XRES_H_N VSSD VDDIO_Q sky130_fd_io__hvsbt_inv_x4
+XI361 net124 inp_sel_h_n FILT_IN_H VDDIO_Q sky130_fd_pr__pfet_g5v0d10v5 m=1
++ w=3.0 l=0.5 mult=1 sa=0.265 sb=0.265 sd=0.28 topography=normal area=0.063
++ perim=1.14
+XI358 net124 INP_SEL_H net79 VDDIO_Q sky130_fd_pr__pfet_g5v0d10v5 m=1 w=3.0
++ l=0.5 mult=1 sa=0.265 sb=0.265 sd=0.28 topography=normal area=0.063 perim=1.14
+XI332 net97 net107 VDDIO VDDIO sky130_fd_pr__pfet_g5v0d10v5 m=4 w=5.0 l=0.5
++ mult=1 sa=0.265 sb=0.265 sd=0.28 topography=normal area=0.063 perim=1.14
+XI360 net124 INP_SEL_H FILT_IN_H VSSD sky130_fd_pr__nfet_g5v0d10v5 m=1 w=3.0
++ l=0.5 mult=1 sa=0.265 sb=0.265 sd=0.28 topography=normal area=0.063 perim=1.14
+XI357 net124 inp_sel_h_n net79 VSSD sky130_fd_pr__nfet_g5v0d10v5 m=1 w=3.0 l=0.5
++ mult=1 sa=0.265 sb=0.265 sd=0.28 topography=normal area=0.063 perim=1.14
+.ENDS sky130_fd_io__top_xres4v2
+
+
+* 2. sky130_fd_sc_hd__conb_1: legacy constant_block.gds and user_id_programming.gds
+*    contain pre-2022 conb_1 cells whose poly.short marker (L66/15) is 45 nm
+*    (l=0.045) rather than 500 nm (l=0.5).
+.SUBCKT sky130_fd_sc_hd__conb_1 VGND VNB VPB VPWR HI LO
+X0 VPWR HI sky130_fd_pr__res_generic_po w=0.48 l=0.045
+X1 LO VGND sky130_fd_pr__res_generic_po w=0.48 l=0.045
+.ENDS sky130_fd_sc_hd__conb_1
