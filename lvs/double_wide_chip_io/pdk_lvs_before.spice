@@ -1,0 +1,31 @@
+* PDK SPICE LVS overrides loaded BEFORE sky130_fd_io.spice.
+*
+* 1. sky130_fd_io__res250only_small: sky130_fd_io.spice comments out the 4
+*    LISHORT and 2 MET1SHORT shapes, but Magic sky130A.tech extracts them as
+*    shorted res_generic_l1 and res_generic_m1 devices.
+.SUBCKT sky130_fd_io__res250only_small PAD ROUT
+XRI175 PAD ROUT sky130_fd_pr__res_generic_po W=2 L=10.07 m=1
+R0 ROUT ROUT sky130_fd_pr__res_generic_l1 W=0.27 L=0.005
+R1 PAD PAD sky130_fd_pr__res_generic_l1 W=0.27 L=0.005
+R2 ROUT ROUT sky130_fd_pr__res_generic_l1 W=0.23 L=0.005
+R3 PAD PAD sky130_fd_pr__res_generic_m1 W=2.01 L=0.01
+R4 ROUT ROUT sky130_fd_pr__res_generic_m1 W=2.01 L=0.01
+R5 PAD PAD sky130_fd_pr__res_generic_l1 W=0.23 L=0.005
+.ENDS sky130_fd_io__res250only_small
+
+* 2. sky130_fd_io__signal_5_sym_hv_local_5term: RI8 connects NWELLRING to a
+*    floating internal m1 stub in GDS (matching RI9), not to port net16.
+.SUBCKT sky130_fd_io__signal_5_sym_hv_local_5term GATE IN NBODY NWELLRING VGND net16
+XI1 IN GATE VGND NBODY sky130_fd_pr__esd_nfet_g5v0d10v5 m=1 w=5.4 l=0.6 mult=1
++ sa=0.0 sb=0.0 sd=0.0 topography=normal area=0.048 perim=0.94
+RI9 net18 NBODY sky130_fd_pr__res_generic_m1 W=0.02 L=0.005
+RI8 net16_int NWELLRING sky130_fd_pr__res_generic_m1 W=0.02 L=0.005
+.ENDS sky130_fd_io__signal_5_sym_hv_local_5term
+
+* 3. sky130_fd_sc_hvl__diode_2: must be loaded BEFORE sky130_fd_sc_hvl.spice
+*    using X0 (matching Magic ext2spice) instead of XD0 so Netgen does not
+*    register sky130_fd_pr__diode_pw2nd_11v0 as a D-prefix diode (anode/cathode)
+*    while Magic emits X0 (1/2).
+.SUBCKT sky130_fd_sc_hvl__diode_2 DIODE VGND VNB VPB VPWR
+X0 VNB DIODE sky130_fd_pr__diode_pw2nd_11v0 perim=3.16e+06 area=6.072e+11
+.ENDS sky130_fd_sc_hvl__diode_2

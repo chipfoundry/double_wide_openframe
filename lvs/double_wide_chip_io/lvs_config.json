@@ -1,12 +1,5 @@
 {
-	"//": "Device-level LVS of the double-wide padframe against published references only:",
-	"//2": "the PDK's sky130_fd_io spice and sky130_ef_io verilog, plus caravel's gate-level",
-	"//3": "netlists of the three small macros and its simple_por schematic netlist, copied",
-	"//4": "into this repo. The fd_io building blocks are flattened at extraction so each pad",
-	"//5": "cell compares flat. The user wrapper and the corner cells are compared as black",
-	"//6": "boxes. The ring's metal-only slices (bus, bridge, disconnect) are extracted as",
-	"//7": "metal and flattened; the bridge and disconnect slices have no complete model in",
-	"//8": "the PDK verilog, so their netlist instances are ignored.",
+	"//": "Device-level LVS of the double-wide padframe.",
 	"STD_CELL_LIBRARY": "sky130_fd_sc_hd",
 	"INCLUDE_CONFIGS": [
 		"$LVS_ROOT/tech/$PDK/lvs_config.base.json"
@@ -55,30 +48,38 @@
 		""
 	],
 	"LVS_FLATTEN": [
-		"*sky130_ef_io__com_bus_slice*",
-		"*sky130_ef_io__connect_vcchib_vccd_and_vswitch_vddio_slice*",
-		"*sky130_ef_io__disconnect_vdda_slice*"
+		"CF_owire_id",
+		"dw_openframe_motto",
+		"logo_dw_openframe",
+		"open_source",
+		"user_id_textblock",
+		"sky130_fd_sc_hvl__lsbufhv2lv_1",
+		"sky130_ef_io__com_bus_slice_1um",
+		"sky130_ef_io__com_bus_slice_5um",
+		"sky130_ef_io__com_bus_slice_10um",
+		"sky130_ef_io__com_bus_slice_20um",
+		"sky130_ef_io__connect_vcchib_vccd_and_vswitch_vddio_slice_20um",
+		"sky130_ef_io__disconnect_vdda_slice_5um"
 	],
 	"LVS_NOFLATTEN": [
 		""
 	],
 	"LVS_IGNORE": [
-		"sky130_ef_io__connect_vcchib_vccd_and_vswitch_vddio_slice_20um",
-		"sky130_ef_io__disconnect_vdda_slice_5um",
-		"dw_openframe_motto",
-		"logo_dw_openframe",
-		"open_source",
-		"user_id_textblock"
+		""
 	],
 	"LVS_SPICE_FILES": [
+		"$UPRJ_ROOT/lvs/double_wide_chip_io/pdk_lvs_before.spice",
 		"$PDK_ROOT/$PDK/libs.ref/sky130_fd_io/spice/sky130_fd_io.spice",
 		"$PDK_ROOT/$PDK/libs.ref/sky130_fd_io/spice/sky130_ef_io__analog.spice",
 		"$PDK_ROOT/$PDK/libs.ref/sky130_fd_sc_hvl/spice/sky130_fd_sc_hvl.spice",
+		"$UPRJ_ROOT/lvs/double_wide_chip_io/pdk_lvs_after.spice",
 		"$UPRJ_ROOT/lvs/double_wide_chip_io/simple_por.spice"
 	],
 	"LVS_VERILOG_FILES": [
 		"$UPRJ_ROOT/lvs/use_power_pins.v",
-		"$PDK_ROOT/$PDK/libs.ref/sky130_fd_io/verilog/sky130_ef_io.v",
+		"$UPRJ_ROOT/lvs/double_wide_chip_io/sky130_ef_io_lvs.v",
+		"$UPRJ_ROOT/lvs/double_wide_chip_io/padframe_stubs.v",
+		"$UPRJ_ROOT/lvs/double_wide_chip_io/CF_owire_id_passthrough.v",
 		"$UPRJ_ROOT/verilog/gl/constant_block.v",
 		"$UPRJ_ROOT/verilog/gl/xres_buf.v",
 		"$UPRJ_ROOT/verilog/gl/user_id_programming.v",
